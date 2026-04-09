@@ -27,6 +27,7 @@ import {
   Sparkles,
   ArrowLeft
 } from 'lucide-react';
+import aramcoLogo from './aramco logo.jpg';
 
 interface Scenario {
   id: number;
@@ -214,7 +215,7 @@ function AppContent() {
                 <ArrowLeft className="w-5 h-5" />
               </button>
             )}
-            <img src="/src/aramco logo.jpg" alt="Aramco Logo" className="h-8 w-auto object-contain" />
+            <img src={aramcoLogo} alt="Aramco Logo" className="h-8 w-auto object-contain" />
             <div className="flex flex-col border-l-2 border-corporate-border pl-4">
               <span className="font-black text-xl leading-none tracking-tight text-aramco-blue uppercase">
                 Aramco
