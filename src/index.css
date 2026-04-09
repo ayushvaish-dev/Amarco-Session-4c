@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -8,22 +8,39 @@
   --color-accent-blue: #00A3E0;
   --color-corporate-bg: #FFFFFF;
   --color-corporate-text: #323232;
-  --color-corporate-gray: #F5F5F5;
-  --color-corporate-border: #E5E5E5;
+  --color-corporate-gray: #F8F9FA;
+  --color-corporate-border: #E9ECEF;
+  --color-corporate-muted: #6C757D;
 }
 
 @layer base {
   body {
     @apply font-sans bg-corporate-bg text-corporate-text antialiased;
   }
+  
+  h1, h2, h3, h4 {
+    @apply tracking-tight font-bold;
+  }
 }
 
 @layer components {
   .btn-primary {
-    @apply bg-primary-green text-white px-8 py-3 rounded-md font-semibold transition-all duration-200 hover:opacity-90 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply bg-primary-green text-white px-8 py-3.5 rounded-sm font-semibold transition-all duration-300 hover:bg-[#76A800] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed shadow-sm;
+  }
+  
+  .btn-secondary {
+    @apply bg-white text-corporate-text border border-corporate-border px-8 py-3.5 rounded-sm font-semibold transition-all duration-300 hover:bg-corporate-gray active:scale-[0.98] shadow-sm;
   }
   
   .input-field {
-    @apply w-full px-4 py-3 rounded-md border border-corporate-border focus:outline-none focus:ring-2 focus:ring-accent-blue/20 focus:border-accent-blue transition-all duration-200;
+    @apply w-full px-4 py-3.5 rounded-sm border border-corporate-border bg-white focus:outline-none focus:ring-1 focus:ring-accent-blue focus:border-accent-blue transition-all duration-200 placeholder:text-corporate-muted/50;
+  }
+
+  .card-enterprise {
+    @apply bg-white border border-corporate-border rounded-sm shadow-[0_1px_3px_rgba(0,0,0,0.05)] p-8 md:p-10;
+  }
+
+  .label-micro {
+    @apply text-[10px] uppercase tracking-[0.2em] font-bold text-corporate-muted;
   }
 }
